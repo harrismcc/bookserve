@@ -55,7 +55,11 @@ function AppShell() {
       <div className="min-h-screen">
         <header className="border-b">
           <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-4">
-            <Link to="/" className="font-serif text-xl font-semibold">
+            <Link
+              to="/"
+              className="flex items-center gap-2 font-serif text-xl font-semibold"
+            >
+              <img src="/logo.png" alt="" className="size-8" />
               Bookserve
             </Link>
             <nav className="flex items-center gap-1 text-sm">
