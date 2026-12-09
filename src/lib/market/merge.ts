@@ -1,7 +1,7 @@
 import type { BookSummary, Home, RowKind, ShelfLink } from '#/lib/market/sdk'
 
 // Merges results from several sources into one list, deduplicating books
-// that are the same work. Client-safe, so "Load more" merges the same way.
+// that are the same work. Client-safe, so later pages merge the same way.
 
 // A source's id for a book or shelf.
 export type SourceRef = { source: number; id: string }

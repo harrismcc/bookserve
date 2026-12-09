@@ -90,7 +90,7 @@ type MarketState = {
   shelves: MergedShelf[]
   books: MergedBook[]
   // The next page's cursor per source id. A source that fails keeps its
-  // cursor, so "Load more" retries it.
+  // cursor, so "Retry" asks it again.
   cursors: Record<number, string>
 }
 
@@ -155,8 +155,8 @@ let last: { key: string; state: MarketState; inLibrary: InLibrary } | null =
   null
 
 // Loads the view from every source and shows them together once all have
-// answered, so nothing moves when a slow source arrives; "Load more" adds the
-// next page from each the same way. Which books are in the library is kept
+// answered, so nothing moves when a slow source arrives; scrolling down adds
+// the next page from each the same way. Which books are in the library is kept
 // for every offer seen, so adding a book shows everywhere it appears.
 function useMarket(sources: Source[], search: MarketSearch) {
   const key = JSON.stringify([search.q, search.shelf])
@@ -389,6 +389,24 @@ function ListingView({ market }: { market: Market }) {
   const title = search.q ?? market.title ?? 'Market'
   const hasMore = Object.keys(market.cursors).length > 0
   const empty = !books.length && !shelves.length
+  // Pauses after a failed page, so a source that is down isn't retried in a loop.
+  const failed = market.errors.length > 0
+  const sentinel = useRef<HTMLDivElement>(null)
+  const loadMore = useRef(market.loadMore)
+  loadMore.current = market.loadMore
+
+  // Loads the next page as the end of the list nears. Observing afresh after
+  // each page loads the next one too while the end is still in view.
+  useEffect(() => {
+    const el = sentinel.current
+    if (!el || loading || failed) return
+    const observer = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && loadMore.current(),
+      { rootMargin: '800px 0px' },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [loading, failed, books.length, hasMore])
 
   return (
     <div className="grid gap-8">
@@ -427,15 +445,14 @@ function ListingView({ market }: { market: Market }) {
       )}
 
       {hasMore && !empty && (
-        <div className="flex justify-center">
-          <Button
-            variant="outline"
-            onClick={market.loadMore}
-            disabled={loading}
-          >
-            {loading && <Spinner />}
-            {loading ? 'Loading…' : 'Load more'}
-          </Button>
+        <div ref={sentinel} className="flex justify-center">
+          {failed ? (
+            <Button variant="outline" onClick={market.loadMore}>
+              Retry
+            </Button>
+          ) : (
+            loading && <Spinner className="size-6 text-muted-foreground" />
+          )}
         </div>
       )}
     </div>
