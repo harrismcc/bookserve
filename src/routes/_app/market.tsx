@@ -522,7 +522,7 @@ function BookCard({ book, market }: { book: MergedBook; market: Market }) {
           title={book.title}
           authors={book.authors}
           coverUrl={book.coverUrl}
-          className="transition duration-200 group-hover:-translate-y-1 group-hover:shadow-lg"
+          className="transition-shadow group-hover:shadow-md"
         />
         <p className="mt-3 line-clamp-2 text-sm leading-snug font-medium">
           {book.title}
@@ -531,7 +531,7 @@ function BookCard({ book, market }: { book: MergedBook; market: Market }) {
           {book.authors.join(', ')}
         </p>
       </Link>
-      <div className="pointer-events-none absolute inset-x-0 top-0 aspect-[2/3] transition duration-200 group-hover:-translate-y-1">
+      <div className="pointer-events-none absolute inset-x-0 top-0 aspect-[2/3]">
         <AddToLibraryButton
           state={state}
           onAdd={() => add()}
