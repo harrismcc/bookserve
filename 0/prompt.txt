@@ -1,0 +1,21 @@
+Portal page review comments from harris:
+
+1. On https://t-03hdzof73vevni7dpu0ndzsqf-p28791.onamp.dev/market
+   [1] This navbar behaves a little bit strangely. It seems like every time I click on a new thing, it like pops out and then loads back in, where with TanStack Start, if this were set up as a, like, template page at the sort of root level, I would expect it to stay loaded and then only the things under it are shifting around. Can you dig in here onto how this is implemented and make sure it's done in, like, the proper TanStack Start way?
+
+   [1] Element: html > body > div.min-h-screen:nth-of-type(1) > header.border-b > div.mx-auto.flex
+       Element text: "Bookserve Library Market Settings A"
+       Source: <TooltipProviderProvider>
+   Viewport: 1474×1159
+
+2. On https://t-03hdzof73vevni7dpu0ndzsqf-p28791.onamp.dev/
+   [1] I believe we have a dark mode implemented. If not, then don't worry about it. But if we do, can you add a little light mode, dark mode toggle switch up here at the top to the left of the avatar?
+
+   [1] Element: html > body > div.min-h-screen:nth-of-type(1) > header.border-b > div.mx-auto.flex
+       Element text: "Bookserve Library Market Settings A"
+       Source: <TooltipProviderProvider>
+   Viewport: 1474×1159
+
+`<div>` This navbar behaves a little bit strangely. It seems like every time I click on a new thing, it like pops out and then loads back in, where with TanStack Start, if this were set up as a, like, template page at the sort of root level, I would expect it to stay loaded and then only the things under it are shifting around. Can you dig in here onto how this is implemented and make sure it's done in, like, the proper TanStack Start way?
+
+`<div>` I believe we have a dark mode implemented. If not, then don't worry about it. But if we do, can you add a little light mode, dark mode toggle switch up here at the top to the left of the avatar?
