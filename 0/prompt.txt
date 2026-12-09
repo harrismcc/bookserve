@@ -1,0 +1,22 @@
+Can you use this as the logo? It should be the favicon and appear to the left of the text "Bookserve" in the header (of course making sure it's centered and looks right
+
+---
+
+Portal page review comments from harris:
+
+1. On https://t-03hdzof73vevni7dpu0ndzsqf-p28791.onamp.dev/
+   Viewport: 1474×1159
+
+   Can we remove the tanstack start debug tool thing? I don't like it
+
+2. On https://t-03hdzof73vevni7dpu0ndzsqf-p28791.onamp.dev/books/fb462be1-df1c-44e8-a7d1-fdb8c6f9d42f
+   [1] Can we implement a "back" button for book listing pages, both here and in the market.
+
+   [1] Element: html > body > div.min-h-screen:nth-of-type(1) > main.mx-auto.grid
+       Element text: "The Adventures of Sherlock Holmes Arthur Conan Doyle Sherlock Holmes #3 4.2 on Hardcover Mystery Classics Short stories Mysterious Adventurous Download Match metadata Delete "The Adventures of Sherloc…"
+       Source: <Book>
+   Viewport: 1474×1159
+
+Can we remove the tanstack start debug tool thing? I don't like it
+
+`<main>` Can we implement a "back" button for book listing pages, both here and in the market.
