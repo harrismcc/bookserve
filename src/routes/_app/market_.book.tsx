@@ -3,6 +3,7 @@ import { Link, createFileRoute, redirect } from '@tanstack/react-router'
 
 import type { AddState } from '#/components/add-to-library-button'
 import { AddToLibraryButton } from '#/components/add-to-library-button'
+import { BackButton } from '#/components/back-button'
 import { BookCover } from '#/components/book-cover'
 import { BookDescription } from '#/components/book-description'
 import { HardcoverRows, HardcoverTags } from '#/components/discover-row'
@@ -192,6 +193,7 @@ function MarketBook() {
 
   return (
     <main className={LAYOUT}>
+      <BackButton fallback="/market" />
       <BookCover
         title={details.title}
         authors={details.authors}

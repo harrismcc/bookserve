@@ -7,6 +7,7 @@ import {
 } from '@tanstack/react-router'
 import { Download, SearchCheck, Trash2 } from 'lucide-react'
 
+import { BackButton } from '#/components/back-button'
 import { BookCover } from '#/components/book-cover'
 import { BookDescription } from '#/components/book-description'
 import { HardcoverRows, HardcoverTags } from '#/components/discover-row'
@@ -61,6 +62,7 @@ function Book() {
 
   return (
     <main className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:grid-cols-[14rem_1fr] md:grid-cols-[16rem_1fr]">
+      <BackButton fallback="/" />
       <BookCover {...book} className="mx-auto max-w-56 sm:max-w-none" />
       <div className="min-w-0">
         <h1 className="text-2xl font-semibold text-balance">{book.title}</h1>
