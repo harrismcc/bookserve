@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from '@tanstack/react-router'
-import { ArrowLeft, Search } from 'lucide-react'
+import { ArrowLeft, RotateCcw, Search } from 'lucide-react'
 
 import { Button } from '#/components/ui/button'
 import { Checkbox } from '#/components/ui/checkbox'
@@ -40,6 +40,7 @@ import type { getBook } from '#/lib/book-functions'
 import {
   applyMatch,
   getMatchDetails,
+  revertMatch,
   searchMetadata,
 } from '#/lib/match-functions'
 import { PROVIDERS, providerName } from '#/lib/metadata/providers'
@@ -73,7 +74,7 @@ export function MatchDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)] sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Match</DialogTitle>
+          <DialogTitle>Match metadata</DialogTitle>
         </DialogHeader>
         {/* Mounted per open, so each open starts from the current metadata. */}
         <MatchFlow book={book} onDone={() => onOpenChange(false)} />
@@ -138,7 +139,7 @@ function MatchFlow({ book, onDone }: { book: Book; onDone: () => void }) {
   const pending = entries.some(([, r]) => r.status === 'pending')
 
   return (
-    <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-4">
+    <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)_auto] gap-4">
       <form onSubmit={search} className="grid gap-3 sm:grid-cols-2">
         <div className="grid gap-2 sm:col-span-2">
           <Label htmlFor="match-title">Title</Label>
@@ -246,6 +247,42 @@ function MatchFlow({ book, onDone }: { book: Book; onDone: () => void }) {
           </ul>
         </div>
       )}
+      {book.matched && <Revert book={book} onDone={onDone} />}
+    </div>
+  )
+}
+
+// Drops the applied match, so the book shows the metadata from its file again.
+function Revert({ book, onDone }: { book: Book; onDone: () => void }) {
+  const router = useRouter()
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState('')
+
+  async function revert() {
+    setPending(true)
+    setError('')
+    try {
+      await revertMatch({ data: book.id })
+      await router.invalidate()
+      onDone()
+    } catch (err) {
+      setError(message(err))
+      setPending(false)
+    }
+  }
+
+  return (
+    <div className="row-start-3 -mx-6 flex flex-wrap items-center gap-3 border-t px-6 pt-4">
+      <Button
+        variant="ghost"
+        onClick={revert}
+        disabled={pending}
+        className="-ml-3"
+      >
+        {pending ? <Spinner /> : <RotateCcw />}
+        Revert to file metadata
+      </Button>
+      {error && <p className="text-sm text-destructive">{error}</p>}
     </div>
   )
 }

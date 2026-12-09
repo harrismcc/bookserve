@@ -5,7 +5,7 @@ import {
   notFound,
   useRouter,
 } from '@tanstack/react-router'
-import { Download, RotateCcw, SearchCheck, Trash2 } from 'lucide-react'
+import { Download, SearchCheck, Trash2 } from 'lucide-react'
 
 import { BookCover } from '#/components/book-cover'
 import { BookDescription } from '#/components/book-description'
@@ -27,7 +27,6 @@ import { Progress } from '#/components/ui/progress'
 import { useDeferred } from '#/hooks/use-deferred'
 import { getBook, removeBook } from '#/lib/book-functions'
 import { discoverBook } from '#/lib/discover-functions'
-import { revertMatch } from '#/lib/match-functions'
 import { languageName } from '#/lib/utils'
 
 export const Route = createFileRoute('/_app/books/$bookId')({
@@ -173,11 +172,6 @@ function AdminActions({
       }
     }
 
-  const revert = confirm(async () => {
-    await revertMatch({ data: book.id })
-    await router.invalidate()
-  })
-
   const remove = confirm(async () => {
     await removeBook({ data: book.id })
     await router.navigate({ to: '/' })
@@ -187,31 +181,9 @@ function AdminActions({
     <>
       <Button variant="outline" onClick={() => setMatching(true)}>
         <SearchCheck />
-        Match
+        Match metadata
       </Button>
       <MatchDialog book={book} open={matching} onOpenChange={setMatching} />
-      {book.matched && (
-        <AlertDialog onOpenChange={() => setError('')}>
-          <AlertDialogTrigger asChild>
-            <Button variant="ghost">
-              <RotateCcw />
-              Revert to file metadata
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Revert to file metadata?</AlertDialogTitle>
-            </AlertDialogHeader>
-            {error && <p className="text-sm text-destructive">{error}</p>}
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={revert} disabled={pending}>
-                Revert
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      )}
       <AlertDialog onOpenChange={() => setError('')}>
         <AlertDialogTrigger asChild>
           <Button variant="ghost" className="text-destructive">
