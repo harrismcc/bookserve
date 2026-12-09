@@ -510,13 +510,13 @@ function BookCard({ book, market }: { book: MergedBook; market: Market }) {
   }
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="group relative">
       <Link
         to="/market/book"
         search={{
           offers: book.offers.map(({ source, id }) => ({ source, id })),
         }}
-        className="group block"
+        className="block"
       >
         <BookCover
           title={book.title}
@@ -531,17 +531,17 @@ function BookCard({ book, market }: { book: MergedBook; market: Market }) {
           {book.authors.join(', ')}
         </p>
       </Link>
-      <div className="mt-auto pt-3">
+      <div className="pointer-events-none absolute inset-x-0 top-0 aspect-[2/3] transition duration-200 group-hover:-translate-y-1">
         <AddToLibraryButton
           state={state}
           onAdd={() => add()}
-          size="sm"
-          className="w-full"
+          onCover
+          className="pointer-events-auto absolute right-2 bottom-2"
         />
-        {state.status === 'error' && (
-          <p className="mt-1 text-xs text-destructive">{state.message}</p>
-        )}
       </div>
+      {state.status === 'error' && (
+        <p className="mt-1 text-xs text-destructive">{state.message}</p>
+      )}
     </div>
   )
 }
