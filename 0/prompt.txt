@@ -1,0 +1,68 @@
+Set the user to `admin` and the password to `password`
+
+---
+
+Can we seed in books to the library? It's empty now and kinda sad
+
+---
+
+Portal page review comments from harris:
+
+1. On https://t-03hdzof73vevni7dpu0ndzsqf-p28791.onamp.dev/market
+   [1] I don't like these "shifting up" on hover
+
+   [1] Element: div.mt-8.grid > div.grid.gap-10 > section.min-w-0:nth-of-type(1) > ul.-mx-4.flex > li.w-36.shrink-0:nth-of-type(5) > div.group.relative > a.block > img.aspect-\[2\/3\].w-full
+       Source: <BookCover>
+   Viewport: 1474×1159
+
+2. On https://t-03hdzof73vevni7dpu0ndzsqf-p28791.onamp.dev/market
+   [1] Is there something less ugly we could do for this horizontal scroll? Maybe shadcn has something for us?
+
+   [1] Element: html > body > div.min-h-screen:nth-of-type(1) > main.mx-auto.max-w-6xl > div.mt-8.grid > div.grid.gap-10 > section.min-w-0:nth-of-type(1) > ul.-mx-4.flex
+       Element text: "Pride and Prejudice Jane Austen Frankenstein; or, The modern Prometheus Mary Wollstonecraft Shelley Moby Dick; Or, The Whale Herman Melville Alice's Adventures in Wonderland Lewis Carroll The Adventur…"
+       Source: <HomeView>
+   Viewport: 1474×1159
+
+3. On https://t-03hdzof73vevni7dpu0ndzsqf-p28791.onamp.dev/market?shelf=%5B%7B%22source%22%3A1%2C%22id%22%3A%22popular%22%7D%5D
+   [1] We should infinite scroll on this page. I think tanstack query gives us an easy way to set that up, right?
+
+   [1] Element: html > body > div.min-h-screen:nth-of-type(1) > main.mx-auto.max-w-6xl > div.mt-8.grid > div.grid.gap-8 > div.flex.justify-center > button.inline-flex.shrink-0
+       Element text: "Load more"
+       Source: <Button>
+   Viewport: 1474×1159
+
+4. On https://t-03hdzof73vevni7dpu0ndzsqf-p28791.onamp.dev/books/a3cdcb76-72d8-44e5-8c28-9a8a9cf1998e
+   [1] "Match Metadata"
+
+   [1] Element: html > body > div.min-h-screen:nth-of-type(1) > main.mx-auto.grid > div.min-w-0 > div.mt-6.flex:nth-of-type(1) > button.inline-flex.shrink-0:nth-of-type(1)
+       Element text: "Match"
+       Source: <Button>
+   Viewport: 1474×1159
+
+5. On https://t-03hdzof73vevni7dpu0ndzsqf-p28791.onamp.dev/books/a3cdcb76-72d8-44e5-8c28-9a8a9cf1998e
+   [1] This should live inside the match modal not here
+
+   [1] Element: html > body > div.min-h-screen:nth-of-type(1) > main.mx-auto.grid > div.min-w-0 > div.mt-6.flex:nth-of-type(1) > button.inline-flex.shrink-0:nth-of-type(2)
+       Element text: "Revert to file metadata"
+       Source: <Button>
+   Viewport: 1474×1159
+
+6. On https://t-03hdzof73vevni7dpu0ndzsqf-p28791.onamp.dev/
+   [1] This is too large, are we using the shadcn avatar component for this?
+
+   [1] Element: #radix-_r_0_ > span.group\/avatar.relative > span.flex.size-full
+       Element text: "A"
+       Source: <AvatarFallback>
+   Viewport: 1474×1159
+
+`<img>` I don't like these "shifting up" on hover
+
+`<ul>` Is there something less ugly we could do for this horizontal scroll? Maybe shadcn has something for us?
+
+`<button>` We should infinite scroll on this page. I think tanstack query gives us an easy way to set that up, right?
+
+`<button>` "Match Metadata"
+
+`<button>` This should live inside the match modal not here
+
+`<span>` This is too large, are we using the shadcn avatar component for this?
