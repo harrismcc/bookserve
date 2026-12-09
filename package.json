@@ -25,9 +25,7 @@
     "@fontsource-variable/source-sans-3": "^5.3.1",
     "@fontsource-variable/source-serif-4": "^5.3.1",
     "@tailwindcss/vite": "^4.1.18",
-    "@tanstack/react-devtools": "0.10.14",
     "@tanstack/react-router": "1.170.46",
-    "@tanstack/react-router-devtools": "1.167.2",
     "@tanstack/react-start": "1.169.4",
     "better-auth": "^1.5.3",
     "better-sqlite3": "^12.6.2",
@@ -48,7 +46,6 @@
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.16",
-    "@tanstack/devtools-vite": "0.8.6",
     "@types/better-sqlite3": "^7.6.0",
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.0",
