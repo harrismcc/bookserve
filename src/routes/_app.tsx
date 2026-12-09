@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-router'
 import { LogOut } from 'lucide-react'
 
+import { ThemeToggle } from '#/components/theme-toggle'
 import { Avatar, AvatarFallback } from '#/components/ui/avatar'
 import {
   DropdownMenu,
@@ -76,33 +77,36 @@ function AppShell() {
                   </Link>
                 ))}
             </nav>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  aria-label="Account"
-                  className="ml-auto rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                >
-                  <Avatar>
-                    <AvatarFallback className="bg-primary font-medium text-primary-foreground uppercase">
-                      {user.username[0]}
-                    </AvatarFallback>
-                  </Avatar>
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="min-w-44">
-                <DropdownMenuLabel className="font-normal">
-                  <div className="font-medium">{user.username}</div>
-                  <div className="text-xs text-muted-foreground capitalize">
-                    {user.role}
-                  </div>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={signOut}>
-                  <LogOut />
-                  Sign out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <div className="ml-auto flex items-center gap-6">
+              <ThemeToggle />
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    aria-label="Account"
+                    className="rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  >
+                    <Avatar>
+                      <AvatarFallback className="bg-primary font-medium text-primary-foreground uppercase">
+                        {user.username[0]}
+                      </AvatarFallback>
+                    </Avatar>
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="min-w-44">
+                  <DropdownMenuLabel className="font-normal">
+                    <div className="font-medium">{user.username}</div>
+                    <div className="text-xs text-muted-foreground capitalize">
+                      {user.role}
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onSelect={signOut}>
+                    <LogOut />
+                    Sign out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
           </div>
         </header>
         <Outlet />
