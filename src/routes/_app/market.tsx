@@ -10,6 +10,7 @@ import { ChevronRight, Search, Store } from 'lucide-react'
 import { AddToLibraryButton } from '#/components/add-to-library-button'
 import type { AddState } from '#/components/add-to-library-button'
 import { BookCover } from '#/components/book-cover'
+import { BookRow } from '#/components/book-row'
 import { Button } from '#/components/ui/button'
 import {
   Empty,
@@ -360,16 +361,16 @@ function HomeView({ market }: { market: Market }) {
               <ChevronRight className="size-4" />
             </Link>
           </div>
-          <ul className="-mx-4 flex snap-x scroll-px-4 gap-5 overflow-x-auto px-4 pb-2">
+          <BookRow className="gap-5">
             {row.books.map((book) => (
               <li
                 key={`${book.offers[0].source}:${book.offers[0].id}`}
-                className="w-36 shrink-0 snap-start sm:w-40"
+                className="w-36 shrink-0 sm:w-40"
               >
                 <BookCard book={book} market={market} />
               </li>
             ))}
-          </ul>
+          </BookRow>
         </section>
       ))}
       {shelves.length > 0 && (

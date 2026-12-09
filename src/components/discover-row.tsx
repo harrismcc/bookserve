@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { Check, Star } from 'lucide-react'
 
 import { BookCover } from '#/components/book-cover'
+import { BookRow } from '#/components/book-row'
 import { Badge } from '#/components/ui/badge'
 import { Skeleton } from '#/components/ui/skeleton'
 import type { DiscoverBook, discoverWork } from '#/lib/discover-functions'
@@ -23,16 +24,19 @@ export function DiscoverRow<T extends DiscoverBook>({
   grid?: boolean
 }) {
   if (books.length === 0) return null
+  const items = books.map((book) => (
+    <li key={book.id} className={itemClass(grid)}>
+      <DiscoverCard book={book} admin={admin} detail={detail} />
+    </li>
+  ))
   return (
     <section className="min-w-0 animate-in duration-300 fade-in">
       <h2 className="mb-3 text-lg font-semibold">{title}</h2>
-      <ul className={listClass(grid)}>
-        {books.map((book) => (
-          <li key={book.id} className={itemClass(grid)}>
-            <DiscoverCard book={book} admin={admin} detail={detail} />
-          </li>
-        ))}
-      </ul>
+      {grid ? (
+        <ul className={listClass(grid)}>{items}</ul>
+      ) : (
+        <BookRow>{items}</BookRow>
+      )}
     </section>
   )
 }
@@ -40,10 +44,10 @@ export function DiscoverRow<T extends DiscoverBook>({
 const listClass = (grid?: boolean) =>
   grid
     ? 'grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6'
-    : '-mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-2'
+    : '-mx-4 flex gap-4 px-4 pb-4'
 
 const itemClass = (grid?: boolean) =>
-  grid ? undefined : 'w-28 shrink-0 snap-start sm:w-32'
+  grid ? undefined : 'w-28 shrink-0 sm:w-32'
 
 // Holds a row's space while Hardcover loads.
 export function DiscoverRowSkeleton({ grid }: { grid?: boolean }) {
