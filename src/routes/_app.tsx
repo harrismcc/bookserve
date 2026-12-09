@@ -82,7 +82,7 @@ function AppShell() {
                   aria-label="Account"
                   className="ml-auto rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
-                  <Avatar size="lg">
+                  <Avatar>
                     <AvatarFallback className="bg-primary font-medium text-primary-foreground uppercase">
                       {user.username[0]}
                     </AvatarFallback>
